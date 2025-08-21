@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scalable Static Website</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Static Site</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Welcome to Our Scalable Static Website</h2>
+                <p>Powered by AWS S3, Cloudflare CDN, and GitHub Actions</p>
+                <button class="cta-button" onclick="showDeploymentInfo()">View Deployment Info</button>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2>About This Project</h2>
+                <div class="tech-stack">
+                    <div class="tech-item">
+                        <h3>AWS S3</h3>
+                        <p>Static website hosting with global availability</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>Cloudflare</h3>
+                        <p>CDN, DNS management, and SSL certificates</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>GitHub Actions</h3>
+                        <p>Automated CI/CD pipeline for deployments</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Deployment Status</h2>
+                <div id="deployment-info" class="deployment-info">
+                    <p>✅ Static files served from S3</p>
+                    <p>🌐 CDN acceleration via Cloudflare</p>
+                    <p>🔒 HTTPS enabled with SSL certificate</p>
+                    <p>🚀 Auto-deployed via GitHub Actions</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Scalable Static Website. Deployed with ❤️ using AWS & Cloudflare.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

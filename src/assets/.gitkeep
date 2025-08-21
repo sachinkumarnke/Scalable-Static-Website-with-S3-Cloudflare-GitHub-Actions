@@ -1,0 +1,9 @@
+# Assets Directory
+
+Place your static assets here:
+- Images (PNG, JPG, SVG)
+- Fonts (WOFF, WOFF2, TTF)
+- Icons (ICO, SVG)
+- Other static files
+
+These files will be cached for 1 year by the deployment pipeline.

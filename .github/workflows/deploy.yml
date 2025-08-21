@@ -1,0 +1,75 @@
+name: Deploy to S3 and Purge Cloudflare Cache
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: us-east-1
+
+    - name: Sync files to S3
+      run: |
+        # Sync HTML files with short cache (1 hour)
+        aws s3 sync src/ s3://${{ secrets.AWS_S3_BUCKET }} \
+          --exclude "*.css" \
+          --exclude "*.js" \
+          --exclude "*.png" \
+          --exclude "*.jpg" \
+          --exclude "*.jpeg" \
+          --exclude "*.gif" \
+          --exclude "*.svg" \
+          --exclude "*.ico" \
+          --exclude "*.woff*" \
+          --exclude "*.ttf" \
+          --cache-control "max-age=3600, public" \
+          --delete
+
+        # Sync CSS/JS with medium cache (1 day)
+        aws s3 sync src/ s3://${{ secrets.AWS_S3_BUCKET }} \
+          --exclude "*" \
+          --include "*.css" \
+          --include "*.js" \
+          --cache-control "max-age=86400, public, immutable" \
+          --delete
+
+        # Sync assets with long cache (1 year)
+        aws s3 sync src/ s3://${{ secrets.AWS_S3_BUCKET }} \
+          --exclude "*" \
+          --include "*.png" \
+          --include "*.jpg" \
+          --include "*.jpeg" \
+          --include "*.gif" \
+          --include "*.svg" \
+          --include "*.ico" \
+          --include "*.woff*" \
+          --include "*.ttf" \
+          --cache-control "max-age=31536000, public, immutable" \
+          --delete
+
+    - name: Purge Cloudflare cache
+      run: |
+        curl -X POST "https://api.cloudflare.com/client/v4/zones/${{ secrets.CLOUDFLARE_ZONE_ID }}/purge_cache" \
+          -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
+          -H "Content-Type: application/json" \
+          --data '{"purge_everything":true}'
+
+    - name: Deployment summary
+      run: |
+        echo "✅ Deployment completed successfully!"
+        echo "🌐 Website URL: https://yourdomain.com"
+        echo "📦 S3 Bucket: ${{ secrets.AWS_S3_BUCKET }}"
+        echo "🔄 Cloudflare cache purged"

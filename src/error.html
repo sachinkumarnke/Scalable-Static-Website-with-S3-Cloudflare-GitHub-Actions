@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found - 404 Error</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .error-page {
+            text-align: center;
+            padding: 100px 20px;
+            min-height: 60vh;
+        }
+        .error-code {
+            font-size: 8rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 0;
+        }
+        .error-message {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            color: #555;
+        }
+        .back-home {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        .back-home:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Static Site</h1>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="error-page">
+            <h1 class="error-code">404</h1>
+            <p class="error-message">Oops! The page you're looking for doesn't exist.</p>
+            <p>The page might have been moved, deleted, or you entered the wrong URL.</p>
+            <a href="/" class="back-home">← Back to Home</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Scalable Static Website. Deployed with ❤️ using AWS & Cloudflare.</p>
+    </footer>
+</body>
+</html>
